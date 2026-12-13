@@ -5,7 +5,7 @@ import unittest
 
 import algorithms as alg
 import analysis
-from main import app
+from app import app
 
 
 def replay(start, steps):

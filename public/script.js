@@ -302,6 +302,6 @@
     showList();
     pickAlgorithm("bubble");
   }).catch(function () {
-    $("explain").textContent = "Cannot reach the Python server. Start it with: python main.py";
+    $("explain").textContent = "Cannot reach the Python server. Start it with: python app.py";
   });
 })();

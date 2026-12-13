@@ -13,7 +13,7 @@ def log(steps, op, data=None, msg=""):
 def fmt(value):
     return str(int(value)) if isinstance(value, float) and value.is_integer() else str(value)
 
-
+# Search algorithms
 def linear_search(values, target, steps=None):
     comparisons = 0
     for i, value in enumerate(values):
@@ -47,7 +47,7 @@ def binary_search(values, target, steps=None):
     log(steps, "notfound", None, f"The range is empty, so there is nothing left to check. {fmt(target)} is not in the list ({comparisons} comparisons).")
     return -1, comparisons
 
-
+# Sort algorithms
 def bubble_sort(values, steps=None):
     arr = list(values)
     n = len(arr)

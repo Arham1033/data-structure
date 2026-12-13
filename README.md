@@ -6,17 +6,17 @@ Searching and sorting algorithms with step-by-step animation.
 ## Run
 ```
 pip install -r requirements.txt
-python main.py
+python app.py
 ```
 Open http://127.0.0.1:5000
 
 ## Files
 ```
-main.py            Flask server: receives the list, calls the algorithms, sends JSON back
+app.py             Flask server: receives the list, calls the algorithms, sends JSON back
 algorithms.py      the 7 algorithms (linear, binary, bubble, selection, insertion, merge, quick) + timing
 analysis.py        complexity table, best/average/worst sample lists, "which case is my list?"
 test_project.py    tests  (python -m unittest test_project)
-frontend/
+public/
   index.html       the page
   style.css        colours and layout
   script.js        page logic (list, buttons, results, tables)
