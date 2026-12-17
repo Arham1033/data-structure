@@ -1,4 +1,4 @@
-"""Flask backend. Run: python app.py, then open http://127.0.0.1:5000. Routes run an algorithm and return JSON."""
+"""Flask backend. Run: python app.py, then open http://127.0.0.1:5000. Routes run an algorithm or a data structure operation and return JSON."""
 
 import math
 import os
@@ -7,6 +7,8 @@ from flask import Flask, jsonify, request, send_from_directory
 
 from algorithms import SEARCHES, SORTS, run_search, run_sort, time_ms
 import analysis
+import structures
+import trees
 
 FRONTEND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
 app = Flask(__name__, static_folder=FRONTEND, static_url_path="")
@@ -104,6 +106,29 @@ def cases():
     if len(arr) > MAX_CASE_LIST:
         raise ApiError(f"Step 5 works for lists of up to {MAX_CASE_LIST} numbers.")
     return jsonify(analysis.measured_cases(tuple(arr)))
+
+
+@app.route("/api/structures")
+def structures_info():
+    return jsonify({"complexity": {**structures.COMPLEXITY, **trees.COMPLEXITY}, "max_size": structures.MAX_SIZE,
+                    "max_items": structures.MAX_ITEMS, "max_random": structures.MAX_RANDOM,
+                    "tree_max_nodes": trees.MAX_NODES, "tree_max_random": trees.MAX_RANDOM, "tree_max_load": trees.MAX_LOAD})
+
+
+@app.route("/api/tree", methods=["POST"])
+def tree():
+    try:
+        return jsonify(trees.run_tree(get_json()))
+    except ValueError as err:
+        raise ApiError(str(err))
+
+
+@app.route("/api/structure", methods=["POST"])
+def structure():
+    try:
+        return jsonify(structures.run_structure(get_json()))
+    except ValueError as err:
+        raise ApiError(str(err))
 
 
 @app.route("/api/sample", methods=["POST"])

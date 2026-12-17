@@ -12,24 +12,23 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <img class="brand-logo" src="logo.png" alt="University of Layyah logo" width="38" height="38">
       <div>
         <strong>Algorithm Visualizer</strong>
-        <small>Searching and sorting · Data Structures</small>
+        <small>Muhammad Arham</small>
       </div>
     </div>
-    <nav class="nav" aria-label="Sections">
-      <a href="#s1">1 List</a>
-      <a href="#s2">2 Run</a>
-      <a href="#s3">3 Results</a>
-      <a href="#s4">4 Complexity</a>
-      <a href="#s5">5 Cases</a>
-      <a href="#s6">6 Compare</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="#sorting">Searching and Sorting</a>
+      <a href="#linked-list">Linked List</a>
+      <a href="#stack">Stack</a>
+      <a href="#queue">Queue</a>
+      <a href="#tree">Tree</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="tab-algos">
 
   <!-- 1. custom input -->
   <section id="s1">
@@ -154,7 +153,7 @@
       <div class="table-wrap" id="casesTable" style="margin-top:12px"></div>
     </div>
   </section>
-
+  
   <!-- 6. comparison charts -->
   <section id="s6">
     <h2 class="step"><span>6</span> Compare the algorithms</h2>
@@ -174,11 +173,16 @@
   </section>
 
 </main>
+<main class="ds-tab" id="tab-list" hidden></main>
+<main class="ds-tab" id="tab-stack" hidden></main>
+<main class="ds-tab" id="tab-queue" hidden></main>
+<main class="ds-tab" id="tab-tree" hidden></main>
 
 <p class="footer">Backend: Python (Flask). Frontend: HTML, CSS and JavaScript.</p>
 
 <script src="charts.js"></script>
 <script src="animation.js"></script>
 <script src="script.js"></script>
+<script src="structures.js"></script>
 </body>
 </html>

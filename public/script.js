@@ -120,7 +120,7 @@
   }
 
   document.addEventListener("click", function (e) {
-    var b = e.target.closest(".algo-btn");
+    var b = e.target.closest(".algo-btn:not(.ds-mode)");
     if (b) pickAlgorithm(b.dataset.algo);
   });
 

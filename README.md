@@ -14,13 +14,15 @@ Open http://127.0.0.1:5000
 ```
 app.py             Flask server: receives the list, calls the algorithms, sends JSON back
 algorithms.py      the 7 algorithms (linear, binary, bubble, selection, insertion, merge, quick) + timing
+structures.py      stack, queue (array, circular, linked list) and linked list operations (each returns the new state + steps)
+trees.py           binary search tree and AVL tree (insert, search, delete, traversals, rotations)
 analysis.py        complexity table, best/average/worst sample lists, "which case is my list?"
-test_project.py    tests  (python -m unittest test_project)
 public/
   index.html       the page
   style.css        colours and layout
   script.js        page logic (list, buttons, results, tables)
   animation.js     plays the recorded steps as bars
+  structures.js    the Linked List, Stack, Queue and Tree tabs (diagrams, steps, charts)
   charts.js        bar charts (no libraries)
 ```
 
@@ -31,6 +33,15 @@ public/
 4. **Time and space complexity** of all 7 algorithms.
 5. **Best, average and worst case**: measured comparison counts and charts.
 6. **Compare** all algorithms on your list with charts and a table.
+
+## Pages
+The links in the top bar open each page: **Searching and Sorting**, **Linked List**, **Stack**, **Queue**, **Tree**. The address changes (for example `/#stack`), so reloading the page keeps you on the same page.
+- **Stack**: Fixed size (1 to 15 places, with overflow and underflow) or Infinite.
+- **Queue**: *Array queue* (Rear only moves forward, so it can be full while places at the front are free), *Circular array* (Rear = (Rear + 1) % size with a noElements counter, drawn as a ring), *Linked list (fixed size)* and *Linked list (infinite)*.
+- **Linked List**: insert at head, tail or a position, delete head, tail or a value, search. Long lists snake down the diagram so everything fits without scrolling.
+- **Tree**: BST or AVL. Insert (one number, or several separated by spaces), search, delete, preorder / inorder / postorder, random numbers. Every node shows its height (h) and, in AVL mode, its balance factor. Every LL, RR, LR and RL rotation is shown step by step. Duplicates are not added.
+- Every page has "Add random numbers", "Clear all" and Start / Step / Play-Pause / Step / End buttons. The number box is only for adding, and it is emptied after every click.
+- The server keeps no state. The page sends the current structure with each operation, so it also works on Vercel.
 
 ## Notes
 - Linear search stops at the first match. Binary search needs a sorted list.
