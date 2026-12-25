@@ -9,6 +9,7 @@ from algorithms import SEARCHES, SORTS, run_search, run_sort, time_ms
 import analysis
 import structures
 import trees
+import graphs
 
 FRONTEND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
 app = Flask(__name__, static_folder=FRONTEND, static_url_path="")
@@ -127,6 +128,22 @@ def tree():
 def structure():
     try:
         return jsonify(structures.run_structure(get_json()))
+    except ValueError as err:
+        raise ApiError(str(err))
+
+
+@app.route("/api/graph", methods=["POST"])
+def graph():
+    try:
+        return jsonify(graphs.run_graph(get_json()))
+    except ValueError as err:
+        raise ApiError(str(err))
+
+
+@app.route("/api/hashing", methods=["POST"])
+def hashing():
+    try:
+        return jsonify(graphs.run_hashing(get_json()))
     except ValueError as err:
         raise ApiError(str(err))
 

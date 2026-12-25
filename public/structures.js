@@ -715,7 +715,7 @@ const Structures = (function () {
 
   // ---------- pages (the links in the top bar)
 
-  var PAGES = { sorting: "algos", "linked-list": "list", stack: "stack", queue: "queue", tree: "tree" };
+  var PAGES = { sorting: "algos", "linked-list": "list", stack: "stack", queue: "queue", tree: "tree", graph: "graph", hashing: "hashing" };
   var current = "algos";
 
   function pageFromHash() {
@@ -725,7 +725,7 @@ const Structures = (function () {
 
   function showTab(name) {
     current = name;
-    ["algos", "stack", "queue", "list", "tree"].forEach(function (key) {
+    ["algos", "stack", "queue", "list", "tree", "graph", "hashing"].forEach(function (key) {
       var el = $("tab-" + key);
       if (el) el.hidden = key !== name;
     });
