@@ -10,6 +10,9 @@ python app.py
 ```
 Open http://127.0.0.1:5000
 
+## Project overview
+**https://lnkd.in/p/dmfvNwDs**
+
 ## Files
 ```
 app.py             Flask server: receives the list, calls the algorithms, sends JSON back
